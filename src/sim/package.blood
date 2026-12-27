@@ -1,0 +1,7 @@
+Package {
+    name: "packed"
+    version: "1.0.0"
+    ffi: Ffi {
+        symbols: ["packed_*"]
+    }
+}

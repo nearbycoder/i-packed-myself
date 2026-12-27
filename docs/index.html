@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fff1cf" />
+    <title>I Packed Myself · A 3D physics comedy by nearbycoder</title>
+    <meta
+      name="description"
+      content="Your disappearing act worked halfway. Now you’re your own checked baggage. Spring up 130 metres of a jet-age airport in this free 3D physics comedy."
+    />
+    <link rel="canonical" href="https://nearbycoder.github.io/i-packed-myself/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="I Packed Myself" />
+    <meta
+      property="og:description"
+      content="One magician. One spring-loaded suitcase. 130 metres to curtain. Play the 3D physics comedy in your browser."
+    />
+    <meta property="og:image" content="https://nearbycoder.github.io/i-packed-myself/media/cover.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta
+      property="og:image:alt"
+      content="An irate rabbit in a top hat peers from an airborne blue suitcase."
+    />
+    <meta property="og:url" content="https://nearbycoder.github.io/i-packed-myself/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="I Packed Myself" />
+    <meta
+      name="twitter:description"
+      content="An airport disappearing trick has gone halfway right. Play for free."
+    />
+    <meta name="twitter:image" content="https://nearbycoder.github.io/i-packed-myself/media/cover.jpg" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="terminal.css" />
+    <link
+      rel="preload"
+      href="fonts/barlow-condensed-900-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "I Packed Myself",
+        "author": { "@type": "Person", "name": "nearbycoder", "url": "https://github.com/nearbycoder" },
+        "url": "https://nearbycoder.github.io/i-packed-myself/play/",
+        "image": "https://nearbycoder.github.io/i-packed-myself/media/cover.jpg",
+        "gamePlatform": "Web browser",
+        "playMode": "SinglePlayer",
+        "genre": ["Physics", "Comedy", "Platformer"],
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "applicationCategory": "Game"
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#checkin">Skip to check-in</a>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M1.5 12h20M13 3l9 9-9 9" /></symbol>
+      <symbol id="triangle" viewBox="0 0 24 24">
+        <path d="M5 2l17 10-17 10Z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="horn" viewBox="0 0 24 24">
+        <path d="M3 8h6l11-5v16L9 14H3zm2 7 3 6h3l-3-6M9 8v6M23 8v6" />
+      </symbol>
+      <symbol id="bag" viewBox="0 0 24 24">
+        <rect x="1.5" y="6.5" width="21" height="14" rx="2.5" />
+        <path d="M8.5 6V3H15v3M7 6v14M17 6v14M1 12h22" />
+      </symbol>
+      <symbol id="camera" viewBox="0 0 24 24">
+        <rect x="2" y="6" width="20" height="15" rx="3" />
+        <path d="M7 6l2-3h6l2 3" />
+        <circle cx="12" cy="13" r="4.5" />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 1v14m-6-6 6 6 6-6M2 14v7h20v-7" /></symbol>
+    </svg>
+    <header class="mast">
+      <div class="bar">
+        <a class="flightmark" href="#top"
+          ><svg viewBox="0 0 95 52" fill="currentColor" aria-hidden="true">
+            <path d="m6 34 25-3L14 12l9-1 27 15 27-4q11 0 15 5-2 4-12 5l-31 5-23 15h-9l13-13-16 1Z" />
+            <path d="M43 22Q24 4 32 2q9-3 18 20m2 0Q44-4 56 0q8 3 3 21" />
+            <path d="M0 28h22l3 2H0zm3 15h18l-2 2H3z" />
+          </svg>
+          Encore Air</a
+        >
+        <nav id="links" aria-label="Terminal">
+          <a href="#cinema">Trailer</a><a href="#handling">How to play</a><a href="#security">Security</a
+          ><a href="#studio">Stream</a><a href="#credits">Credits</a>
+        </nav>
+        <div class="utility">
+          <a
+            class="cup"
+            href="https://buymeacoffee.com/nearbycoder"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg
+              viewBox="0 0 24 32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path fill="#fff" d="M4 8h16l-2 21H6z" />
+              <path fill="#ffd800" d="M4 13q8-3 16 0l-1 10q-6-2-14 0z" />
+              <path fill="#fff" d="M5 3h14l3 5H2z" />
+              <path d="M6 3V1h12v2" /></svg
+            >Buy me a coffee</a
+          >
+          <button class="toggle" aria-controls="links" aria-expanded="false" aria-label="Open menu">
+            <i></i><i></i><i></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="game-name">
+        <h1 id="game-name">
+          <picture>
+            <source
+              media="(max-width:670px) and (max-aspect-ratio:1/1)"
+              srcset="media/portrait.webp"
+              width="1122"
+              height="1402"
+            />
+            <img
+              src="media/cover.webp"
+              width="1600"
+              height="900"
+              alt="I Packed Myself"
+              fetchpriority="high"
+            />
+          </picture>
+        </h1>
+        <div class="pass" id="checkin">
+          <div class="pass-top kicker">
+            <span
+              ><svg class="icon" aria-hidden="true"><use href="#bag" /></svg>Baggage claim</span
+            ><span>EA 001</span>
+          </div>
+          <p>You’re a magician. You’re also your own checked baggage.</p>
+          <div class="actions">
+            <a class="primary" id="fly" href="play/"
+              >Play now <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+            <a href="#cinema" id="watch"
+              ><svg class="icon" aria-hidden="true"><use href="#triangle" /></svg>Watch trailer</a
+            >
+          </div>
+          <div class="perforation"></div>
+          <div class="stub">
+            <span>Free in your browser</span><span class="bar-code" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+      <section id="departures" aria-label="Departures">
+        <div class="board-strip">
+          <div class="strip-heading">
+            <span class="earjet"
+              ><svg viewBox="0 0 95 52" fill="currentColor" aria-hidden="true">
+                <path d="m6 34 25-3L14 12l9-1 27 15 27-4q11 0 15 5-2 4-12 5l-31 5-23 15h-9l13-13-16 1Z" />
+                <path d="M43 22Q24 4 32 2q9-3 18 20m2 0Q44-4 56 0q8 3 3 21" />
+                <path d="M0 28h22l3 2H0zm3 15h18l-2 2H3z" /></svg
+            ></span>
+            <h2>Departures</h2>
+          </div>
+          <div class="field"><span>Flight</span><b>EA001</b></div>
+          <div class="field"><span>Destination</span><b>Arrivals</b></div>
+          <div class="field stage"><span>Gate</span><b>1A</b></div>
+          <div class="field status"><span>Status</span><b id="flaps" aria-live="polite">IN A BAG</b></div>
+          <button id="call" aria-label="Page Merlo with a PA announcement" title="Play a PA announcement">
+            <svg class="icon" aria-hidden="true"><use href="#horn" /></svg><strong>Page<br />Merlo</strong>
+          </button>
+          <audio id="agent" preload="none"></audio>
+        </div>
+        <div id="page-line" role="status" hidden></div>
+      </section>
+      <section id="cinema" class="cinema">
+        <div class="frame flight-info">
+          <div class="intro">
+            <span class="kicker plane-label">Elsewhere International</span>
+            <h2>
+              130 metres<br />
+              to <em>curtain.</em>
+            </h2>
+            <p>
+              The Great Merlo tried to disappear at check-in. His top half did. His bottom half is still
+              arguing with the zip.
+            </p>
+            <p>
+              Spring up the sorting belts, slip past security and catch a ride on a jet wing. Miss one brass
+              lip and you could be back at the desk in five seconds.
+            </p>
+            <a class="inline" href="play/"
+              >Play the game <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div class="projector">
+            <div class="projection">
+              <div id="screen">
+                <video
+                  id="film"
+                  width="1920"
+                  height="1080"
+                  controls
+                  playsinline
+                  preload="none"
+                  poster="media/final-call.webp"
+                  aria-label="I Packed Myself launch trailer"
+                >
+                  <source
+                    src="media/trailer-720.mp4"
+                    media="(max-width: 920px), (max-height: 540px) and (pointer: coarse)"
+                    type="video/mp4"
+                  />
+                  <source src="media/trailer.mp4" type="video/mp4" />
+                  <track kind="captions" srclang="en" label="English" src="media/trailer.en.vtt" default />
+                  <a href="media/trailer.mp4">Download the trailer</a>
+                </video>
+                <a
+                  id="photolink"
+                  href="media/check-in.webp"
+                  hidden
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><img id="photo" width="1920" height="1080" alt=""
+                /></a>
+              </div>
+              <div class="fascia">
+                <button id="movie" aria-pressed="true">
+                  <svg class="icon" aria-hidden="true"><use href="#triangle" /></svg>Trailer
+                  <span>0:52</span>
+                </button>
+                <button id="photos" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#camera" /></svg>Screenshots
+                </button>
+                <span class="grille" aria-hidden="true"></span>
+                <button
+                  id="cc"
+                  aria-label="CC · English captions"
+                  aria-pressed="true"
+                  aria-controls="film"
+                  title="Hide English captions"
+                  hidden
+                >
+                  CC
+                </button>
+              </div>
+            </div>
+            <div class="below" id="movie-links">
+              <a href="media/trailer.mp4" download>MP4 ↓</a
+              ><a href="media/trailer.en.vtt" download>English captions ↓</a>
+              <details>
+                <summary>Transcript</summary>
+                <p>A chime rings and a sign flips to “Final call.” Swing music starts.</p>
+                <p>
+                  <b>PA</b> “Final call for the Great Merlo. Would the gentleman inside the blue suitcase
+                  please proceed to arrivals? Your matinee is a hundred and thirty metres up. Lean. Wind the
+                  hinge. And release.”
+                </p>
+                <p>The case falls 124 metres, trailing a long whistle. It hits the floor with a crash.</p>
+                <p><b>PA</b> “I did say up.”</p>
+                <p>The film rewinds. The case catches the moving belt by a corner.</p>
+                <p><b>PA</b> “If you miss your connection, bite the brass end of the belt.”</p>
+                <p>A bell rings. Applause.</p>
+                <p>
+                  <b>PA</b> “Please don’t applaud. It encourages him. Your entire audience has refused to go
+                  home.”
+                </p>
+                <p>
+                  At the arrivals barrier, the magician offers three cards. A magical flourish punctuates
+                  the title.
+                </p>
+                <p><b>PA</b> “I Packed Myself. Now boarding.” A brass fanfare plays.</p>
+              </details>
+            </div>
+            <div class="photo-nav" id="photo-controls" hidden>
+              <button aria-label="Previous screenshot" id="prev">
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+              <div>
+                <span id="shot-caption" role="status"></span
+                ><a href="media/check-in.webp" id="file" download>Save screenshot ↓</a>
+              </div>
+              <button aria-label="Next screenshot" id="next">
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="handling" class="handling">
+        <div class="frame pass-card">
+          <div class="rule-head">
+            <div>
+              <div class="kicker">Encore Air &nbsp; / &nbsp; Safety card</div>
+              <h2>Handle with care</h2>
+            </div>
+            <div class="switches" role="group" aria-label="Choose controls">
+              <button data-device="keys" aria-pressed="true">Keyboard</button
+              ><button data-device="mouse" aria-pressed="false">Mouse</button
+              ><button data-device="touch" aria-pressed="false">Touch</button
+              ><button data-device="pad" aria-pressed="false">Gamepad</button>
+            </div>
+          </div>
+          <ol class="instructions">
+            <li>
+              <div class="drawing first" role="img" aria-label="Suitcase rocking onto one corner"></div>
+              <div>
+                <h3><span>1</span>Rock</h3>
+                <p id="rock">
+                  Use <kbd>A</kbd> and <kbd>D</kbd> or the arrow keys to rock onto a corner. Keep leaning to
+                  roll.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div
+                class="drawing second"
+                role="img"
+                aria-label="An expanding spring launches the case"
+              ></div>
+              <div>
+                <h3><span>2</span>Pop</h3>
+                <p id="pop">
+                  Hold <kbd>Space</kbd> and <kbd>D</kbd> together. At full wind, release both to follow the
+                  dots. Steer in the air to rotate.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div
+                class="drawing third"
+                role="img"
+                aria-label="A brass latch catches the edge of a conveyor"
+              ></div>
+              <div>
+                <h3><span>3</span>Bite</h3>
+                <p id="snap">
+                  Tap <kbd>Shift</kbd> or <kbd>S</kbd> as you pass a brass lip. Hold to brake. Wind again
+                  while hanging to spring away.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <div class="fine">
+            <p id="brief">
+              Pause with <kbd>Esc</kbd> or <kbd>P</kbd>. Your flight is saved on this device.
+            </p>
+            <a href="play/" class="inline"
+              >Try the trick <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div id="device-status" class="ghost" role="status"></div>
+        </div>
+      </section>
+      <section class="customs" id="security">
+        <div class="frame desks">
+          <div class="inspector">
+            <div class="panel-label">
+              <span class="kicker">X-ray &nbsp; / &nbsp; Belt 04</span
+              ><button id="random" aria-label="Next bag">
+                Next bag <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+            </div>
+            <div class="crt">
+              <canvas
+                width="1056"
+                height="650"
+                id="scan"
+                role="img"
+                aria-label="A blue suitcase on the X-ray belt. Move the inspection slider to see what’s inside."
+              ></canvas>
+              <div class="sheen" aria-hidden="true"></div>
+            </div>
+            <label for="sweep"
+              ><span>Scan</span
+              ><input
+                type="range"
+                value="19"
+                min="0"
+                max="100"
+                id="sweep"
+                aria-label="Scan the suitcase" /><i></i
+            ></label>
+            <p id="inspection" role="status">Slide to inspect the bag.</p>
+          </div>
+          <div class="voice-info">
+            <div class="kicker">Declaration &nbsp; / &nbsp; 01</div>
+            <h2>Did you pack this bag yourself?</h2>
+            <p>
+              The baggage agent has a few follow-up questions. Try the X-ray, then listen to her first two
+              entries on Merlo’s declaration.
+            </p>
+            <div class="player">
+              <div class="kicker">
+                <svg class="icon" aria-hidden="true"><use href="#horn" /></svg>PA desk &nbsp; / &nbsp; Voice
+                preview
+              </div>
+              <audio id="voice" controls preload="none" aria-label="Hear the baggage agent">
+                <source src="media/voice-preview.mp3" type="audio/mpeg" />
+              </audio>
+              <details>
+                <summary>Read the transcript</summary>
+                <p>
+                  “Sir, when I asked if you packed the bag yourself… That’s quite a literal yes. One
+                  disappearing magician. One rabbit, visible from space.”
+                </p>
+              </details>
+              <div class="audio-files">
+                <a href="media/voice-preview.wav" download>WAV ↓</a
+                ><a href="media/voice-preview.mp3" download>MP3 ↓</a
+                ><a href="media/voice-preview.txt" download>Transcript ↓</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="studio" id="studio">
+        <div class="frame showtime">
+          <div class="studio-copy">
+            <div class="kicker">Stream desk &nbsp; / &nbsp; EA 001</div>
+            <h2>Make a show of it.</h2>
+            <p>
+              Try the four-ace act. Collect all four cards on the side belts, and bring them to the matinee.
+              Your aces survive every fall.
+            </p>
+            <p>
+              Show the last minute of your climb with the live flight recorder. Pause to replay a catch,
+              save the graph or print a baggage claim tag for your worst drop.
+            </p>
+            <div class="broadcast">
+              <a href="stream/" class="primary"
+                >Flight recorder <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a href="media/stream-kit.zip" class="inline" download
+                >Stream kit · 17 MB <svg class="icon" aria-hidden="true"><use href="#download" /></svg
+              ></a>
+            </div>
+            <details>
+              <summary>Set up a stream</summary>
+              <ol>
+                <li>
+                  Open the flight recorder. Capture the browser window and its audio in your streaming
+                  software. Leave the scan code visible or put your camera over it.
+                </li>
+                <li>
+                  Unzip the stream kit. Add the three 1080p PNGs as image sources, or open
+                  <b>Studio.html</b> in your browser for the offline countdown.
+                </li>
+                <li>
+                  Pause before switching scenes. Your flight stays in this browser, including the tricky
+                  landings.
+                </li>
+              </ol>
+            </details>
+          </div>
+          <figure class="slide">
+            <a href="stream/"
+              ><img
+                src="media/stream.webp"
+                alt="Open the game with the live altitude trace and baggage statistics alongside"
+                width="1920"
+                height="1080"
+                loading="lazy"
+            /></a>
+            <figcaption>Exhibit A &nbsp; / &nbsp; A perfectly avoidable incident.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <footer id="credits" class="credits">
+      <div class="frame">
+        <div class="finale">
+          <div>
+            <div class="kicker">Final call &nbsp; / &nbsp; Gate 1A</div>
+            <h2>One more try?</h2>
+          </div>
+          <a href="play/" class="primary"
+            >Check in <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="service">
+          <div class="identity">
+            <a href="#top" class="flightmark"
+              ><svg viewBox="0 0 95 52" fill="currentColor" aria-hidden="true">
+                <path d="m6 34 25-3L14 12l9-1 27 15 27-4q11 0 15 5-2 4-12 5l-31 5-23 15h-9l13-13-16 1Z" />
+                <path d="M43 22Q24 4 32 2q9-3 18 20m2 0Q44-4 56 0q8 3 3 21" />
+                <path d="M0 28h22l3 2H0zm3 15h18l-2 2H3z" />
+              </svg>
+              Encore Air</a
+            >
+            <p>
+              <b>I Packed Myself</b> by nearbycoder<br />Game design, story, art direction and production
+              with OpenAI Codex.
+            </p>
+            <p>
+              Simulation by Blood and WebAssembly. 3D graphics by Three.js. Original key art and
+              illustrations created with ImageGen. Original synthetic performances, score and effects made
+              with Sound.
+            </p>
+          </div>
+          <div>
+            <h3>Lost &amp; found</h3>
+            <a href="media/cover.jpg" download>Cover art ↓</a
+            ><a href="media/portrait.webp" download>Phone poster ↓</a>
+            <a href="media/lip-save.webp" download>Gameplay image ↓</a
+            ><a href="media/stream-kit.zip" download>Stream kit ↓</a>
+          </div>
+          <div>
+            <h3>Ground crew</h3>
+            <a
+              href="https://github.com/nearbycoder/i-packed-myself"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Source on GitHub ↗</a
+            ><a href="https://github.com/nearbycoder/i-packed-myself/blob/main/NOTICE.md"
+              >Licenses &amp; credits</a
+            >
+            <a href="https://blood-lang.org/" rel="noopener noreferrer" target="_blank">Blood language ↗</a
+            ><a href="#handling">Controls</a>
+          </div>
+        </div>
+        <div class="return">
+          <span>© nearbycoder · Code MIT · Original media CC BY 4.0</span
+          ><a href="#top">Back to departures ↑</a>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="site.js"></script>
+  </body>
+</html>

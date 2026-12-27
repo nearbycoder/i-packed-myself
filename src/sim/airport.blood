@@ -1,0 +1,118 @@
+namespace packed
+
+// Distances are metres along the centre of the curved baggage channel.
+// A landing is its sloped working surface. Support frames sit behind that lane.
+@repr(C)
+pub struct Deck {
+    pub x: f64
+    pub y: f64
+    pub width: f64
+    pub grade: f64 = 0.0
+    pub belt: f64 = 0.0
+    pub kind: f64 = 0.0
+    pub vx: f64 = 0.0
+    pub vy: f64 = 0.0
+    pub draft: f64 = 0.0
+    pub travel: f64 = 0.0
+    pub rise: f64 = 0.0
+    pub gem: f64 = 0.0
+    pub home_x: f64 = 0.0
+    pub home_y: f64 = 0.0
+}
+
+pub const TOP: i32 = 39
+pub const DECKS: i32 = 45
+
+priv fn deck(x: f64, y: f64, width: f64, grade: f64, belt: f64, kind: f64) -> Deck {
+    Deck { x, y, width, grade, belt, kind }
+}
+
+priv fn plain(x: f64, y: f64, width: f64) -> Deck {
+    Deck { x, y, width }
+}
+
+priv fn route(id: i32) -> Deck {
+    match id {
+        // Check-in. A generous opening serve and a first switchback.
+        0 => plain(0.0, 0.0, 38.0),
+        1 => deck(1.9, 2.35, 5.7, 0.0, 0.0, 1.0),
+        2 => deck(7.3, 5.0, 5.4, 0.04, 0.0, 2.0),
+        3 => deck(2.0, 7.8, 5.0, 0.0, -0.88, 1.0),
+        4 => deck(-3.5, 10.55, 4.9, -0.095, 0.0, 2.0),
+        // Sorting. Follow the black belts, or take the skycap's shelf.
+        5 => deck(-9.0, 13.3, 5.6, 0.0, 0.95, 1.0),
+        6 => deck(-4.0, 16.35, 4.75, 0.0, 1.15, 1.0),
+        7 => deck(1.7, 19.3, 4.4, 0.11, 0.0, 2.0),
+        8 => deck(7.4, 22.0, 4.2, 0.0, -1.55, 1.0),
+        9 => deck(12.7, 24.8, 4.7, 0.0, 0.0, 3.0),
+        // Lost property. Crooked stacks, a rolling trolley, a very long ski.
+        10 => deck(7.9, 28.0, 4.6, -0.13, 0.0, 3.0),
+        11 => Deck { x: 2.65, y: 31.0, width: 4.15, kind: 3.0, travel: 1.25 },
+        12 => deck(-2.7, 34.3, 4.25, 0.06, 0.0, 3.0),
+        13 => deck(-8.4, 37.0, 3.95, -0.14, 0.0, 2.0),
+        14 => deck(-13.3, 40.2, 4.8, 0.0, 0.0, 3.0),
+        // Security. The deeper trays alternate in and out of phase.
+        15 => deck(-8.0, 43.2, 4.65, 0.0, 1.25, 4.0),
+        16 => Deck { x: -2.7, y: 46.45, width: 4.0, kind: 4.0, travel: 1.7 },
+        17 => Deck { x: 2.65, y: 49.4, width: 3.85, kind: 4.0, rise: 0.7 },
+        18 => deck(8.2, 52.65, 3.5, 0.0, -1.75, 4.0),
+        19 => deck(13.0, 55.8, 4.45, 0.0, 0.0, 4.0),
+        // Pneumatic dispatch. Pulsing vents add lift inside their visible column.
+        20 => deck(8.4, 59.0, 4.8, 0.0, 0.0, 5.0),
+        21 => deck(3.75, 64.7, 4.6, -0.1, 0.0, 2.0),
+        22 => deck(-1.8, 67.9, 3.8, 0.0, 0.0, 5.0),
+        23 => Deck { x: -6.2, y: 73.5, width: 3.85, kind: 2.0, travel: 1.45 },
+        24 => deck(-11.4, 76.8, 4.8, 0.0, 0.0, 5.0),
+        // The carousel. Tangential belts run across passing trays.
+        25 => Deck { x: -7.3, y: 82.4, width: 4.1, kind: 6.0, travel: 2.15, rise: 0.55 },
+        26 => Deck { x: -2.2, y: 85.5, width: 3.9, kind: 6.0, travel: 1.75, belt: 1.2 },
+        27 => Deck { x: 3.1, y: 88.5, width: 3.45, kind: 6.0, travel: 2.45 },
+        28 => Deck { x: 8.25, y: 91.7, width: 3.7, kind: 6.0, rise: 0.95 },
+        29 => deck(13.5, 94.85, 4.2, 0.0, -1.45, 6.0),
+        // The apron. Narrow aerofoils and crosswind runs.
+        30 => deck(8.8, 98.2, 3.6, 0.14, 0.0, 7.0),
+        31 => Deck { x: 3.55, y: 101.5, width: 3.3, kind: 7.0, travel: 2.5, rise: 0.6 },
+        32 => deck(-1.6, 104.65, 3.15, -0.15, 0.0, 7.0),
+        33 => Deck { x: -6.85, y: 107.95, width: 3.15, kind: 7.0, travel: 1.65 },
+        34 => deck(-11.8, 111.15, 3.85, 0.0, 0.0, 5.0),
+        // Last call. The delay between two fast transfers matters here.
+        35 => Deck { x: -7.8, y: 117.1, width: 3.45, kind: 6.0, travel: 2.45 },
+        36 => Deck { x: -2.8, y: 120.35, width: 3.4, kind: 1.0, belt: -1.9 },
+        37 => Deck { x: 2.3, y: 123.65, width: 3.0, kind: 6.0, travel: 2.0, rise: 0.6 },
+        38 => deck(7.4, 127.0, 3.15, -0.085, 0.0, 7.0),
+        39 => deck(1.5, 130.4, 7.6, 0.0, 0.0, 8.0),
+        // Optional four-suit act, plus a service lift between security lanes.
+        40 => Deck { x: -13.4, y: 16.0, width: 3.8, kind: 3.0, gem: 1.0 },
+        41 => Deck { x: 13.35, y: 30.0, width: 3.6, kind: 3.0, gem: 2.0 },
+        42 => Deck { x: -12.9, y: 47.7, width: 3.5, kind: 4.0, gem: 4.0 },
+        43 => Deck { x: 13.4, y: 101.0, width: 3.3, kind: 7.0, gem: 8.0 },
+        _ => Deck { x: 1.0, y: 55.8, width: 2.7, kind: 5.0, travel: 1.2, rise: 0.9 }
+    }
+}
+
+pub fn platform(id: i32, time: f64) -> Deck {
+    let p = route(id)
+    p.home_x = p.x
+    p.home_y = p.y
+    if p.travel != 0.0 || p.rise != 0.0 {
+        let rate = if id < 25 { 1.27 } else if id < 35 { 1.61 } else { 1.95 }
+        let phase = rate * time + id.to_f64() * 2.097
+        p.x += p.travel * phase.sin()
+        p.y += p.rise * phase.cos()
+        p.vx = rate * p.travel * phase.cos()
+        p.vy = -rate * p.rise * phase.sin()
+    }
+    if p.kind == 5.0 {
+        let wave = (time * 2.5 + id.to_f64() * 1.72).sin()
+        p.draft = 0.12 + 0.88 * (0.58 + wave * 0.84).clamp(0.0, 1.0)
+    }
+    p
+}
+
+@export("packed_deck")
+pub fn read_deck(mut out: Deck, id: i32, time: f64) {
+    out = platform(id, time)
+}
+
+@export("packed_count")
+pub fn count() -> i32 { DECKS }

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#09283b" />
+    <title>Flight recorder · I Packed Myself</title>
+    <meta
+      name="description"
+      content="Stream your flight through Elsewhere International. Watch your altitude trace, count emergency catches and print the evidence."
+    />
+    <link rel="canonical" href="https://nearbycoder.github.io/i-packed-myself/stream/" />
+    <meta property="og:title" content="Flight recorder · I Packed Myself" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nearbycoder.github.io/i-packed-myself/stream/" />
+    <meta property="og:description" content="Chart the rise and fall of one airborne magician. Print the evidence." />
+    <meta property="og:image" content="https://nearbycoder.github.io/i-packed-myself/media/stream.webp" />
+    <meta property="og:image:alt" content="A suitcase in flight beside a chart that tracks the last minute of the climb." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="recorder.css" />
+    <script type="module" src="recorder.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="earjet" viewBox="0 0 96 53">
+        <path d="m6 34 25-3L14 12l9-1 27 15 27-4q11 0 15 5-2 4-12 5l-31 5-23 15h-9l13-13-16 1Z" />
+        <path d="M43 22Q24 4 32 2q9-3 18 20m2 0Q44-4 56 0q8 3 3 21M0 28h22l3 2H0zm3 15h18l-2 2H3z" />
+      </symbol>
+      <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+      <symbol id="setup" viewBox="0 0 24 24">
+        <path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8" />
+        <circle cx="8.5" cy="6" r="2.4" />
+        <circle cx="15.5" cy="12" r="2.4" />
+        <circle cx="10.5" cy="18" r="2.4" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5" /></symbol>
+    </svg>
+    <main id="cabin">
+      <iframe
+        title="Play I Packed Myself"
+        id="flight"
+        allow="gamepad; autoplay; fullscreen"
+        src="../play/?broadcast=1"
+      ></iframe>
+      <aside id="rail" aria-label="Flight recorder">
+        <header class="logo">
+          <div class="era">
+            <svg aria-hidden="true"><use href="#earjet" /></svg><span>Encore Air</span><i></i
+            ><span>EA 001</span>
+          </div>
+          <h1>I Packed <em>Myself</em></h1>
+        </header>
+        <div class="phase"><span id="state">Stand by</span><span id="zone">01 / Check-in</span></div>
+        <section class="readings" aria-label="Your flight in metres">
+          <div class="main-stat">
+            <span class="label">Altitude</span
+            ><span class="number"><b id="height">0.0</b> <small>m</small></span>
+          </div>
+          <div class="numbers">
+            <div><span class="label">Peak</span><b id="peak">0.0</b><small>m</small></div>
+            <div><span class="label">Drop</span><b id="loss">0.0</b><small>m</small></div>
+            <div><span class="label">Saves</span><b id="saves">00</b></div>
+          </div>
+        </section>
+        <figure class="plot">
+          <figcaption><span>Flight path</span><span>Last 60 s</span></figcaption>
+          <div class="paper">
+            <canvas
+              id="trace"
+              role="img"
+              aria-label="Last minute of altitude. The numbers above update during play."
+            ></canvas>
+            <span id="idle">Awaiting takeoff</span>
+          </div>
+        </figure>
+        <div id="slip" class="slip" aria-live="polite" aria-atomic="true">
+          <div class="type" id="stamp">Ground staff</div>
+          <div id="joke">One magician. One bag. Same weight.</div>
+        </div>
+        <a
+          id="camera"
+          class="boarding"
+          href="../play/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Scan to play. Open the game in a new tab."
+        >
+          <img src="boarding.png" alt="QR code to play I Packed Myself" width="410" height="410" />
+          <div class="stub">
+            <svg aria-hidden="true"><use href="#earjet" /></svg>
+            <b>Scan<br />to play</b>
+            <div class="barcode"></div>
+          </div>
+        </a>
+        <div class="tools">
+          <button id="print" type="button" disabled title="Save the flight path as a PNG">
+            <svg aria-hidden="true"><use href="#export" /></svg>Save chart
+          </button>
+          <button id="full" type="button" title="Full screen" aria-label="Full screen">
+            <svg aria-hidden="true"><use href="#expand" /></svg>
+          </button>
+          <button
+            id="prefs"
+            type="button"
+            title="Stream setup"
+            aria-label="Stream setup"
+            aria-haspopup="dialog"
+          >
+            <svg aria-hidden="true"><use href="#setup" /></svg>
+          </button>
+        </div>
+        <span id="status" role="status"></span>
+      </aside>
+    </main>
+    <dialog id="setup-panel" aria-labelledby="dialog-title">
+      <form method="dialog"><button id="exit" aria-label="Close setup">×</button></form>
+      <div class="eyebrow">Encore Air · EA 001</div>
+      <h2 id="dialog-title">Stream setup</h2>
+      <p>
+        Capture this window and its audio. Click in the game to play. The flight recorder never uses your
+        camera or microphone.
+      </p>
+      <p id="space">
+        On wider screens, place your camera over the boarding pass or leave the code visible for viewers.
+      </p>
+      <p>
+        The graph shows your last minute of active play. It holds still during replays and breaks. Pause
+        before you save the chart.
+      </p>
+      <div class="setup-actions">
+        <button id="save" type="button" disabled>Save chart · PNG</button>
+        <button id="screen" type="button">Full screen</button>
+        <button id="flip" type="button" aria-pressed="false">Recorder on left</button>
+        <button id="again" type="button" aria-pressed="false">Hide commentary</button>
+      </div>
+      <p id="message" role="status"></p>
+      <nav>
+        <a href="../media/stream-kit.zip" download>Stream kit</a>
+        <a href="../play/" target="_blank" rel="noopener noreferrer">Plain player</a>
+        <a href="../" target="_blank" rel="noopener noreferrer">Terminal</a>
+      </nav>
+      <form method="dialog"><button class="back">Back to the game</button></form>
+    </dialog>
+  </body>
+</html>

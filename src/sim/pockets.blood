@@ -1,0 +1,96 @@
+namespace packed
+
+// Loose items are light, three-dimensional, and never apply an impulse to
+// the case. Their positions are transient. No falling prop can spoil a run.
+@repr(C)
+pub struct Prop {
+    pub x: f64 = 0.0
+    pub y: f64 = 0.0
+    pub z: f64 = 0.0
+    pub vx: f64 = 0.0
+    pub vy: f64 = 0.0
+    pub vz: f64 = 0.0
+    pub angle: f64 = 0.0
+    pub spin: f64 = 0.0
+    pub age: f64 = 0.0
+    pub kind: f64 = 0.0
+    pub life: f64 = 0.0
+    pub radius: f64 = 0.0
+    pub hits: f64 = 0.0
+}
+
+// 1 = cards, 2 = brass hoops, 3 = carrots, 4 = wand, 5 = flowers,
+// 6 = spare hat, 7 = a silk streamer, 8 = stamps, 9 = impact stars.
+@export("packed_spill")
+pub fn spill(s: State, mut p: Prop, event: i32, slot: i32) -> i32 {
+    let i = slot.to_f64()
+    let phase = i * 2.4 + s.pops * 0.68 + s.landed
+    let k = (s.pops.to_i32() * 3 + slot) % 7
+    let kind = 1.0
+    let amount: i32 = 0
+    if event == 0 {
+        amount = if s.pops <= 1.0 { 7 } else if s.pops.to_i32() % 4 == 0 { 3 } else { 1 }
+        kind = if s.pops < 2.0 { 1.0 } else if s.pops < 3.0 { 3.0 } else { (k + 1).to_f64() }
+    } else if event == 1 {
+        amount = if s.drop > 9.0 { 12 } else { 6 }
+        kind = (k + 1).to_f64()
+    } else if event == 2 {
+        amount = 6
+        kind = 8.0
+    } else if event == 3 {
+        amount = 5
+        kind = 9.0
+    }
+    if slot >= amount || s.show > 0.0 { return 0 }
+    let vertical = if event == 0 { 0.56 * s.vy + 2.1 } else { 3.6 + s.impact * 0.091 }
+    let spread = if event == 3 { 3.7 } else { 6.4 }
+    let ttl = if event == 3 { 0.42 } else { 1.63 + 0.6 * phase.cos() }
+    p = Prop {
+        x: s.x + 0.2 * phase.cos() - 0.36 * s.grip,
+        y: s.y + 0.28,
+        z: 0.24,
+        vx: phase.sin() * spread + s.vx * 0.32,
+        vy: vertical + 2.17 * phase.cos(),
+        vz: (phase * 4.1).sin() * 1.7,
+        angle: phase,
+        spin: 13.0 * (phase * 2.7).sin(),
+        kind,
+        life: ttl,
+        radius: if kind == 6.0 { 0.156 } else { 0.071 }
+    }
+    1
+}
+
+@export("packed_tumble")
+pub fn tumble(mut p: Prop, time: f64, count: i32) {
+    for j in 0..count {
+        if p.age >= p.life { return }
+        let t = time - (count - j - 1).to_f64() * DT
+        let was = p.y
+        p.age += DT
+        let light = p.kind == 1.0 || p.kind >= 7.0
+        p.vy -= (if light { 13.1 } else { 18.4 }) * DT
+        if light {
+            p.vy -= p.vy * 0.69 * DT
+            p.vx += (p.angle.sin() * 3.7 - p.vx * 0.83) * DT
+        }
+        p.x += p.vx * DT
+        p.y += p.vy * DT
+        p.z += p.vz * DT
+        p.angle += p.spin * DT
+        if p.vy > 0.0 || p.z.abs() > 0.88 { continue }
+        for id in 0..DECKS {
+            let q = platform(id, t)
+            if (q.x - p.x).abs() >= q.width * 0.5 { continue }
+            let floor = q.y + q.grade * (p.x - q.x) + p.radius
+            if was >= floor && p.y < floor {
+                p.y = floor
+                p.vy = p.vy * -0.46 + q.vy
+                p.vx = p.vx * 0.58 + (q.vx + q.belt) * 0.42
+                p.spin *= -0.46
+                p.hits += 1.0
+                break
+            }
+        }
+    }
+}

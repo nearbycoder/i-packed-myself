@@ -1,0 +1,40 @@
+{
+  "name": "i-packed-myself",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A physics comedy about a suitcase, a matinee and one very long transfer.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "npm run wasm && npm run web",
+    "wasm": "bash tools/blood.sh build",
+    "web": "node tools/web.mjs",
+    "test": "bash tools/blood.sh test && node --test tests/*.test.mjs",
+    "check": "bash tools/blood.sh check && bash tools/blood.sh lint",
+    "serve": "node tools/serve.mjs",
+    "test:routes": "node tools/routes.mjs --all",
+    "test:browser": "node tools/browser-check.mjs",
+    "test:media": "node tools/media-check.mjs",
+    "capture": "node tools/film/capture.mjs",
+    "film": "node tools/film/encode.mjs",
+    "verify": "npm run check && npm test && npm run test:media && npm run test:browser && npm run test:routes"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.0",
+    "@fontsource/barlow": "6.0.1",
+    "@fontsource/barlow-condensed": "6.0.1",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nearbycoder/i-packed-myself.git"
+  },
+  "homepage": "https://nearbycoder.github.io/i-packed-myself/"
+}

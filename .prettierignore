@@ -1,0 +1,13 @@
+node_modules/
+.local/
+docs/play/game.js
+docs/site.js
+docs/stream/
+docs/licenses/
+docs/fonts/
+src/game/layout.js
+src/game/lines.js
+src/media/cues.json
+tests/runs/
+reference/
+package-lock.json

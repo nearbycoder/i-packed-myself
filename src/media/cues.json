@@ -1,0 +1,502 @@
+{
+  "clips": {
+    "packed": {
+      "file": "desk",
+      "in": 0.19,
+      "out": 7.22,
+      "character": "PA",
+      "text": "Sir, when I asked if you packed the bag yourself… That's quite a literal yes."
+    },
+    "visible": {
+      "file": "desk",
+      "in": 7.84,
+      "out": 13.82,
+      "character": "PA",
+      "text": "One disappearing magician. One rabbit, visible from space."
+    },
+    "upstairs": {
+      "file": "desk",
+      "in": 14.44,
+      "out": 19.27,
+      "character": "PA",
+      "text": "Your matinee's upstairs. You seem to have checked yourself in."
+    },
+    "dent": {
+      "file": "desk",
+      "in": 19.84,
+      "out": 24.87,
+      "character": "PA",
+      "text": "One spring-loaded hinge. Oh, that explains the dent."
+    },
+    "silk": {
+      "file": "desk",
+      "in": 25.44,
+      "out": 30.42,
+      "character": "PA",
+      "text": "A hundred and eight silk handkerchiefs. So far."
+    },
+    "glove": {
+      "file": "desk",
+      "in": 30.89,
+      "out": 34.97,
+      "character": "PA",
+      "text": "That glove's just been through security on its own."
+    },
+    "booking": {
+      "file": "desk",
+      "in": 35.64,
+      "out": 39.97,
+      "character": "PA",
+      "text": "The rabbit would like a separate booking."
+    },
+    "bishop": {
+      "file": "desk",
+      "in": 40.64,
+      "out": 45.72,
+      "character": "PA",
+      "text": "Careful with the belt. It's had two ties and a bishop this morning."
+    },
+    "release": {
+      "file": "desk",
+      "in": 46.44,
+      "out": 49.77,
+      "character": "PA",
+      "text": "You may now release the airport."
+    },
+    "trousers": {
+      "file": "desk",
+      "in": 50.34,
+      "out": 55.52,
+      "character": "PA",
+      "text": "Lost property. One extremely patient pair of trousers."
+    },
+    "shoes": {
+      "file": "desk",
+      "in": 56.34,
+      "out": 61.97,
+      "character": "PA",
+      "text": "Please remove your shoes. Oh. Those are your hands."
+    },
+    "piano": {
+      "file": "desk",
+      "in": 62.54,
+      "out": 68.37,
+      "character": "PA",
+      "text": "The machine says you've got a piano in there. Play something."
+    },
+    "deck": {
+      "file": "desk",
+      "in": 69.34,
+      "out": 74.67,
+      "character": "PA",
+      "text": "An entire deck of cards. All signed by the same small person."
+    },
+    "ticket": {
+      "file": "desk",
+      "in": 75.49,
+      "out": 81.07,
+      "character": "PA",
+      "text": "A ticket for seat 1A. Cut from a cereal box."
+    },
+    "cereal": {
+      "file": "desk",
+      "in": 81.84,
+      "out": 86.17,
+      "character": "PA",
+      "text": "And a box of cereal, missing seat 1A."
+    },
+    "return": {
+      "file": "return",
+      "in": 0.24,
+      "out": 5.07,
+      "character": "PA",
+      "text": "One return trip. I don't recall selling you that."
+    },
+    "kin": {
+      "file": "return",
+      "in": 5.64,
+      "out": 9.52,
+      "character": "PA",
+      "text": "I've put the floor down as next of kin."
+    },
+    "dignity": {
+      "file": "return",
+      "in": 9.99,
+      "out": 14.92,
+      "character": "PA",
+      "text": "Please collect your dignity from the oversize counter."
+    },
+    "briefly": {
+      "file": "return",
+      "in": 15.44,
+      "out": 19.37,
+      "character": "PA",
+      "text": "That was the arrivals hall. Briefly."
+    },
+    "rest": {
+      "file": "return",
+      "in": 19.89,
+      "out": 24.07,
+      "character": "PA",
+      "text": "Your bag has arrived before the rest of your bag."
+    },
+    "sandwich": {
+      "file": "return",
+      "in": 24.64,
+      "out": 28.82,
+      "character": "PA",
+      "text": "I can see my sandwich from here. And now I can't."
+    },
+    "miracle": {
+      "file": "return",
+      "in": 29.39,
+      "out": 34.37,
+      "character": "PA",
+      "text": "One very small miracle. I'll need the weight in kilos."
+    },
+    "hinge": {
+      "file": "return",
+      "in": 34.94,
+      "out": 40.67,
+      "character": "PA",
+      "text": "You're hanging on by the hinge. I am, too. Different reasons."
+    },
+    "purpose": {
+      "file": "return",
+      "in": 41.29,
+      "out": 45.67,
+      "character": "PA",
+      "text": "That's a very good trick. Kindly do it on purpose."
+    },
+    "carousel": {
+      "file": "return",
+      "in": 46.34,
+      "out": 50.72,
+      "character": "PA",
+      "text": "The carousel has a strict no encores policy."
+    },
+    "four": {
+      "file": "return",
+      "in": 51.39,
+      "out": 56.12,
+      "character": "PA",
+      "text": "Four aces, sir? I've seen the bottom of your sleeve."
+    },
+    "pocket": {
+      "file": "return",
+      "in": 56.79,
+      "out": 61.82,
+      "character": "PA",
+      "text": "One pocketful of air. Keep the change."
+    },
+    "desk": {
+      "file": "return",
+      "in": 62.34,
+      "out": 67.07,
+      "character": "PA",
+      "text": "I was going to page you, but you keep passing the desk."
+    },
+    "bite": {
+      "file": "return",
+      "in": 67.79,
+      "out": 72.42,
+      "character": "PA",
+      "text": "One more bit of advice. The brass ends are for biting."
+    },
+    "refund": {
+      "file": "return",
+      "in": 73.09,
+      "out": 77.77,
+      "character": "PA",
+      "text": "Your audience has declined a refund. In crayon."
+    },
+    "promise": {
+      "file": "return",
+      "in": 78.39,
+      "out": 84.02,
+      "character": "PA",
+      "text": "The person at the barrier made me promise not to blink."
+    },
+    "missed": {
+      "file": "return",
+      "in": 84.74,
+      "out": 89.02,
+      "character": "PA",
+      "text": "She says you've never missed a show."
+    },
+    "lot": {
+      "file": "return",
+      "in": 89.64,
+      "out": 94.77,
+      "character": "PA",
+      "text": "That's the lot. I'll let you two get on with it."
+    },
+    "delivered": {
+      "file": "return",
+      "in": 95.54,
+      "out": 100.67,
+      "character": "PA",
+      "text": "One magician. Delivered, by hand."
+    },
+    "where": {
+      "file": "return",
+      "in": 101.39,
+      "out": 105.67,
+      "character": "PA",
+      "text": "Oh. So that's where the card went."
+    },
+    "window": {
+      "file": "return",
+      "in": 106.34,
+      "out": 110.37,
+      "character": "PA",
+      "text": "One rabbit. Now claiming a window seat."
+    },
+    "intro": {
+      "file": "merloFix",
+      "in": 0.44,
+      "out": 4.02,
+      "character": "Merlo",
+      "text": "Ladies and gentlemen, for my next illusion…"
+    },
+    "impacked": {
+      "file": "merloFix",
+      "in": 4.24,
+      "out": 6.67,
+      "character": "Merlo",
+      "text": "I've packed myself."
+    },
+    "out": {
+      "file": "merloFix",
+      "in": 7.44,
+      "out": 10.62,
+      "character": "Merlo",
+      "text": "I can get out of this."
+    },
+    "coming": {
+      "file": "merloFix",
+      "in": 11.44,
+      "out": 15.07,
+      "character": "Merlo",
+      "text": "Can somebody tell her I'm coming?"
+    },
+    "help": {
+      "file": "merloFix",
+      "in": 15.84,
+      "out": 18.77,
+      "character": "Merlo",
+      "text": "A little help, please?"
+    },
+    "here": {
+      "file": "merloFix",
+      "in": 22.54,
+      "out": 25.07,
+      "character": "Merlo",
+      "text": "I'm here. I'm here."
+    },
+    "ta": {
+      "file": "merlo",
+      "in": 7.44,
+      "out": 9.47,
+      "character": "Merlo",
+      "text": "Ta-da!"
+    },
+    "meant": {
+      "file": "merlo",
+      "in": 16.24,
+      "out": 18.97,
+      "character": "Merlo",
+      "text": "Meant to do that."
+    },
+    "watch": {
+      "file": "merlo",
+      "in": 19.49,
+      "out": 22.87,
+      "character": "Merlo",
+      "text": "Now, keep your eye on the glove."
+    },
+    "pip": {
+      "file": "merlo",
+      "in": 27.44,
+      "out": 30.77,
+      "character": "Merlo",
+      "text": "Hello, Pip. Pick a card."
+    },
+    "magic": {
+      "file": "merlo",
+      "in": 31.39,
+      "out": 35.27,
+      "character": "Merlo",
+      "text": "Remember, you have to say the magic word."
+    },
+    "works": {
+      "file": "merlo",
+      "in": 38.44,
+      "out": 42.52,
+      "character": "Merlo",
+      "text": "That one works, too."
+    },
+    "again": {
+      "file": "merlo",
+      "in": 47.54,
+      "out": 52.57,
+      "character": "Merlo",
+      "text": "Again? All right. You do the trick this time."
+    },
+    "house": {
+      "file": "merlo",
+      "in": 53.24,
+      "out": 56.62,
+      "character": "Merlo",
+      "text": "One ticket sold. Full house."
+    },
+    "behold": {
+      "file": "merlo",
+      "in": 57.39,
+      "out": 60.67,
+      "character": "Merlo",
+      "text": "Behold!"
+    },
+    "crumbs": {
+      "file": "merlo",
+      "in": 61.44,
+      "out": 64.37,
+      "character": "Merlo",
+      "text": "Oh, crumbs."
+    }
+  },
+  "fx": {
+    "latch": [
+      "foley",
+      0.09,
+      0.94
+    ],
+    "spring": [
+      "foley",
+      2.03,
+      3.37
+    ],
+    "pop": [
+      "foley",
+      3.4,
+      4.23
+    ],
+    "thud": [
+      "foley",
+      4.985,
+      5.68
+    ],
+    "roll": [
+      "foley",
+      7.2,
+      9.31
+    ],
+    "magic": [
+      "foley",
+      9.96,
+      12.32
+    ],
+    "flap": [
+      "foley",
+      12.9,
+      16.06
+    ],
+    "ding": [
+      "foley",
+      16.25,
+      17.83
+    ],
+    "fall": [
+      "foley",
+      18.41,
+      20.5
+    ],
+    "puff": [
+      "foley",
+      20.96,
+      21.25
+    ],
+    "snap": [
+      "foley",
+      28.5,
+      29.02
+    ],
+    "gear": [
+      "stunts",
+      0.02,
+      1.84
+    ],
+    "bang": [
+      "stunts",
+      3.96,
+      4.61
+    ],
+    "metal": [
+      "stunts",
+      4.71,
+      6.14
+    ],
+    "squeak": [
+      "stunts",
+      7.31,
+      8.36
+    ],
+    "crack": [
+      "stunts",
+      8.42,
+      9.12
+    ],
+    "bite": [
+      "stunts",
+      9.15,
+      10.08
+    ],
+    "wind": [
+      "stunts",
+      10.65,
+      11.86
+    ],
+    "swish": [
+      "stunts",
+      11.89,
+      13.66
+    ],
+    "cards": [
+      "stunts",
+      14.93,
+      17.2
+    ],
+    "jet": [
+      "stunts",
+      18.14,
+      20.65
+    ],
+    "clap": [
+      "stunts",
+      21.93,
+      26.61
+    ]
+  },
+  "tracks": {
+    "lounge": [
+      "theme",
+      0.65,
+      64.25
+    ],
+    "sort": [
+      "sorting",
+      0,
+      93
+    ],
+    "matinee": [
+      "arrivals",
+      0,
+      59
+    ],
+    "hall": [
+      "terminal",
+      0,
+      34
+    ]
+  }
+}

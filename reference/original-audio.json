@@ -1,0 +1,236 @@
+{
+  "theme": {
+    "seconds": 82,
+    "caption": {
+      "description": "Original instrumental score for a gloriously optimistic, comic jet-age travel adventure. The music of a tiny jazz orchestra playing a smart 1960s airport lounge dance, immaculate bright studio sound. Playful, stylish and melodic, never frantic. A lilting bossa rhythm at 124 BPM, pizzicato upright bass in a loping two-feel, featherlight brushes, syncopated nylon guitar and vibraphone. A melodic conversation between cheeky muted trumpet and a warm flute with a brief swooping string answer. Start with a distinct little four-beat pickup, breeze through a sunnily absurd main theme, sly minor detour led by bass clarinet and a breezy reprise ending with a delightfully short brass button and decay to silence. No speech, vocals, room noise or crowd.",
+      "genres": [
+        "lounge jazz",
+        "bossa nova",
+        "film score"
+      ]
+    },
+    "seed": 48061
+  },
+  "sorting": {
+    "seconds": 93,
+    "caption": {
+      "description": "Original playful instrumental game soundtrack, a dapper, stealthy shuffle in a jet-age airport's mysterious baggage sorting maze. A swinging 6/8 pulse around 112 dotted beats a minute. Irresistibly sly warm bass clarinet melody and staccato pizzicato strings dance over brushed drums, acoustic plucked double bass, and a quietly busy brushed snare. Vibraphone glints, then a soaring panoramic passage for flugelhorn and cheeky flutes halfway through; return to the woody opening, last chord with a short tail. Elegant 1960s sophistication, a warm small ensemble recorded crisply in stereo with acoustic detail, melody is sparse and moves in and out so an announcement can play over it. Pure instrumental, no speech.",
+      "genres": [
+        "chamber jazz",
+        "lounge",
+        "score"
+      ]
+    },
+    "seed": 21765
+  },
+  "arrivals": {
+    "seconds": 71,
+    "caption": {
+      "description": "An original instrumental heartfelt, sunlit miniature waltz for the ending of a comic travel adventure. Light, swaying 3/4 at about 134 bpm. Warmly recorded 1960s acoustic ensemble close up, soft piano the lead over delicate upright bass, light jazz brushes and smiling clarinet. Open with just piano, a wistful but happy little gesture, gradually add muted strings and a small glint of celeste, music swells in a tender cinematic flourish as the doors open onto the golden afternoon. Settle into a quiet piano and clarinet answer, then finish on one lovely warm chord and let it ring out. Pure instrumental.",
+      "genres": [
+        "acoustic",
+        "jazz waltz",
+        "score"
+      ]
+    },
+    "seed": 431605
+  },
+  "terminal": {
+    "seconds": 34,
+    "caption": {
+      "description": "Ambient recording standing in the airy departures hall of a busy international airport. Continuous low soft rumble from a baggage conveyor and ventilation, distant diffuse indistinct crowd murmur, occasional soft shoe clicks, gentle rhythmic whir of wheeled luggage passing. Faint distant airliner engines swell and pass on the far side of the glass. No intelligible speech, no music. Wide warm stereo field. Consistent bed throughout with a seamless loop point."
+    }
+  },
+  "foley": {
+    "seconds": 31,
+    "caption": {
+      "description": "Foley artist's reel of isolated, clearly separated physical sound effects with short quiet gaps. Each effect on its own, close up and clear, expressive and charming comic timing like a slapstick film. Clean professional stereo recording. No voice, no speech, no score, no rhythm. Follow the cues in sequence."
+    },
+    "sections": [
+      {
+        "start": 0,
+        "end": 1.7,
+        "description": "Two small brass suitcase latches click and snap, sharply."
+      },
+      {
+        "start": 2,
+        "end": 4.5,
+        "description": "Tight metallic coiled spring ratchets up, then twangs very comically with a fast upward boing."
+      },
+      {
+        "start": 5,
+        "end": 6.8,
+        "description": "Travel case slams down on a hollow wood floor with a meaty thud and a bright jingle."
+      },
+      {
+        "start": 7.2,
+        "end": 9.5,
+        "description": "Four objects rattle around inside a little wooden suitcase as it rolls over."
+      },
+      {
+        "start": 10,
+        "end": 12.6,
+        "description": "Extremely fast magical airy swoosh, finish with sparkling bell flourish."
+      },
+      {
+        "start": 13,
+        "end": 15.8,
+        "description": "Series of brisk mechanical split flap board clicks, finely detailed fluttering cards."
+      },
+      {
+        "start": 16.3,
+        "end": 18,
+        "description": "Short clear airport announcement bell, attention please, two soft round notes reverberating."
+      },
+      {
+        "start": 18.5,
+        "end": 20.5,
+        "description": "Descending cartoon slide whistle in a comic fall."
+      },
+      {
+        "start": 21,
+        "end": 22.8,
+        "description": "A terrific cartoon pop and champagne cork, followed by a cloud of fluttering confetti."
+      },
+      {
+        "start": 23.4,
+        "end": 26.4,
+        "description": "Single enthusiastic audience clapping in a little room, warm hand applause."
+      },
+      {
+        "start": 27,
+        "end": 30,
+        "description": "Leather suitcase creaks open with a squeaky little hinge. Final satisfying click shut."
+      }
+    ]
+  },
+  "stunts": {
+    "seconds": 27,
+    "caption": {
+      "description": "A reel of distinct isolated sound effects for a physical comedy about flying luggage. Crisp, close and expressive. Separated by silence. No voices, music or commentary."
+    },
+    "sections": [
+      {
+        "start": 0,
+        "end": 3.3,
+        "description": "Machinery: a single tense mechanical coil spring giving way with an emphatic metallic boing and a clack."
+      },
+      {
+        "start": 3.9,
+        "end": 6.8,
+        "description": "Several leather luggage cases strike a metal conveyor with a series of heavy short resonant clunks."
+      },
+      {
+        "start": 7.3,
+        "end": 10,
+        "description": "Leather handle creaks then two bright metal latches click shut very fast."
+      },
+      {
+        "start": 10.5,
+        "end": 14.3,
+        "description": "A jet of compressed air hisses, a rush of wind with a whipping cloth flap."
+      },
+      {
+        "start": 14.7,
+        "end": 17.6,
+        "description": "Deck of cardboard playing cards rustle and flutter to the ground."
+      },
+      {
+        "start": 18,
+        "end": 21.5,
+        "description": "A plane engine swells quickly past, jet roar with a rising whoosh."
+      },
+      {
+        "start": 22,
+        "end": 26.7,
+        "description": "A single person applauds with small hands very enthusiastically. Clear hand claps only, no voices."
+      }
+    ]
+  },
+  "desk": {
+    "seconds": 87.4,
+    "caption": {
+      "description": "Individually delivered voice lines for a sophisticated physical comedy. Clean dry solo speech, constant close studio mic distance, clear articulation with expressive unhurried timing. Leave absolute silence between separate lines. An airport agent dutifully checking a very odd customs declaration. Magnificent bureaucratic composure, talking to the passenger as a real person. No winking at jokes. Notice the ticket with unexpected tenderness.",
+      "language": "English"
+    }
+  },
+  "return": {
+    "seconds": 111.2,
+    "caption": {
+      "description": "Individually delivered voice lines for a sophisticated physical comedy. Clean dry solo speech, constant close studio mic distance, clear articulation with expressive unhurried timing. Leave absolute silence between separate lines. An airport agent making a series of calm announcements. A polite deadpan. Resist every temptation to oversell a punchline. At the mention of the audience become unexpectedly moved, then return to the list. The timing of a very observant person saving her smile.",
+      "language": "English"
+    }
+  },
+  "merlo": {
+    "seconds": 65.4,
+    "caption": {
+      "description": "Individually delivered voice lines for a sophisticated physical comedy. Clean dry solo speech, constant close studio mic distance, clear articulation with expressive unhurried timing. Leave absolute silence between separate lines. A struggling stage magician plays to the back row. He gets stuck in a suitcase and recovers his dignity in short asides. A dad's sheer tenderness and reliability when he sees Pip. Emotional, funny, and human.",
+      "language": "English"
+    }
+  },
+  "merloFix": {
+    "seconds": 30,
+    "caption": {
+      "description": "Individually delivered voice lines for a sophisticated physical comedy. Clean dry solo speech, constant close studio mic distance, clear articulation with expressive unhurried timing. Leave absolute silence between separate lines. Stay completely in the same natural speaking voice throughout. A nervous dad trying to keep his cool. Low-key, conversational and gently funny. No changes of pitch for character voices. These are eight moments of the same monologue.",
+      "language": "English"
+    }
+  },
+  "trailerVO": {
+    "seconds": 49.2,
+    "caption": {
+      "description": "Individually delivered voice lines for a sophisticated physical comedy. Clean dry solo speech, constant close studio mic distance, clear articulation with expressive unhurried timing. Leave absolute silence between separate lines. A jet-age airport agent makes a deliciously straight-faced final call, speaking with impeccable professional courtesy. Give UP a tiny clipped emphasis in 'I did say up.' Raise a mildly surprised eyebrow at applause. A very human warmth when speaking of the audience. Read the two last lines with dignified finality, leaving room around each. No background music, effects, other voices or distortion.",
+      "language": "English"
+    }
+  },
+  "departure": {
+    "seconds": 35.8,
+    "caption": {
+      "description": "Individually delivered voice lines for a sophisticated physical comedy. Clean dry solo speech, constant close studio mic distance, clear articulation with expressive unhurried timing. Leave absolute silence between separate lines. One airport agent, same clear poised timbre and measured pronunciation throughout. Magnificently dry and matter of fact. Stress UP gently. A glint of affection at the mention of the audience. Read the name of the game 'I Packed Myself' as the title of an important film. Articulate the words 'Now boarding' in a warm inviting tone. No effects or music.",
+      "language": "English"
+    }
+  },
+  "trailerScore": {
+    "seconds": 53,
+    "caption": {
+      "description": "An original instrumental 1960s jet travel comedy trailer overture for a crack eight-piece West Coast studio jazz combo. Exceptional tight, playful, polished live musicianship in clear vintage stereo. Bold irresistible syncopated rising brass tune with cheeky bass clarinet replies, vibraphone pings, short warm upright bass, piano, brushed kit and a breathless little bongo figure. 144 BPM, fast swing. A magician takes off in a suitcase, plummets, bounces back and takes a bow. Music only, with space around the lead melody for later narration. No speech, singing, crowd, sound effects, vinyl noise or distortion.",
+      "genres": [
+        "film score",
+        "big band jazz",
+        "lounge swing"
+      ]
+    },
+    "sections": [
+      {
+        "start": 0,
+        "end": 4.1,
+        "description": "Sparse chime and pizzicato bass picking up a quick swing."
+      },
+      {
+        "start": 4.1,
+        "end": 20.4,
+        "description": "Bright short brass and flute motif climbs in sequences, busy bass and playful offbeats. A snare roll towards the very top."
+      },
+      {
+        "start": 20.4,
+        "end": 27.4,
+        "description": "The rhythm falls out. A comical downward trombone slide to a single unfortunate low note, then a long pause."
+      },
+      {
+        "start": 27.4,
+        "end": 36.5,
+        "description": "A sly vibraphone and acoustic bass pickup. A triumphant reprise with a quick ascending horn run."
+      },
+      {
+        "start": 36.5,
+        "end": 44.2,
+        "description": "Spiralling brass and piano break into joyous swing with a short drum fill."
+      },
+      {
+        "start": 44.2,
+        "end": 53,
+        "description": "One short unexpectedly tender chord, then a bold punchy last fanfare with a final two-hit brass button and decay to silence."
+      }
+    ],
+    "seed": 903910
+  }
+}

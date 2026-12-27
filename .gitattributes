@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.wasm binary
+*.jpg binary
+*.webp binary
+*.png binary
+*.woff2 binary
+*.mp3 binary
+*.mp4 binary
+*.wav binary
+*.zip binary
+# Preserve upstream GLSL in the bundle and the original font licenses.
+docs/fonts/*-LICENSE.txt -whitespace
+docs/play/game.js linguist-generated=true -whitespace
+docs/site.js linguist-generated=true
+src/game/layout.js linguist-generated=true
+src/game/lines.js linguist-generated=true
+tests/runs/*.json linguist-generated=true

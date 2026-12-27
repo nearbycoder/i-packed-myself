@@ -1,0 +1,216 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  src: url(fonts/barlow-condensed-700-normal.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 900;
+  src: url(fonts/barlow-condensed-900-normal.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: italic;
+  font-weight: 900;
+  src: url(fonts/barlow-condensed-900-italic.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  font-style: italic;
+  font-weight: 900;
+  src: url(fonts/barlow-900-italic.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 100 1000;
+  src: url(fonts/dm-sans-wght-normal.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  src: url(fonts/ibm-plex-mono-500-normal.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  src: url(fonts/ibm-plex-mono-600-normal.woff2) format('woff2');
+  font-display: swap;
+}
+:root {
+  --navy: #08283c;
+  --ink: #09253a;
+  --paper: #fff1cf;
+  --pearl: #fff8e5;
+  --aqua: #00798b;
+  --teal: #006075;
+  --red: #c6391e;
+  --acid: #f25226;
+  --sun: #ffbd33;
+  --mono: 'IBM Plex Mono', monospace;
+  --head: 'Barlow Condensed', Impact, sans-serif;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--navy);
+  background: var(--paper);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+p,
+h1,
+h2,
+h3,
+ul,
+figure {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+button,
+a,
+input,
+select {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button,
+a {
+  cursor: pointer;
+}
+button {
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 4px solid #0787aa;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px #fff;
+}
+[hidden] {
+  display: none !important;
+}
+.cup {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55em;
+  font-size: 0.95rem;
+  background: #ffda22;
+  color: #181d25;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 850;
+  box-shadow: 0 3px 0 #342812;
+}
+.cup svg {
+  width: 1.16em;
+  height: 1.56em;
+}
+.cup:hover {
+  background: #ffea57;
+}
+.kicker {
+  font: 600 0.76rem/1.35 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.flightmark {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  text-decoration: none;
+  font:
+    italic 900 1.23rem/0.92 Barlow,
+    sans-serif;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.flightmark svg {
+  width: 2.45em;
+  height: 1.37em;
+}
+.ghost {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.primary,
+.secondary {
+  font: 700 1.27rem/1 var(--head);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 48px;
+  padding: 14px 24px;
+  border-radius: 8px;
+  background: var(--red);
+  color: var(--pearl);
+  text-decoration: none;
+  box-shadow: 0 4px 0 #812317;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  transition:
+    transform 0.18s,
+    background 0.18s;
+}
+.primary:hover {
+  background: #ac2d15;
+  transform: translateY(-2px);
+}
+.secondary {
+  background: var(--navy);
+  box-shadow: 0 4px 0 #041723;
+}
+.secondary:hover {
+  background: var(--teal);
+  transform: translateY(-2px);
+}
+.primary:active,
+.secondary:active,
+.cup:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

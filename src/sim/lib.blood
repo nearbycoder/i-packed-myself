@@ -1,0 +1,420 @@
+namespace packed
+
+// The channel constrains lateral motion to the local tangent. All impulses,
+// contact tests, platform motion, launch predictions and scoring run here.
+pub const DT: f64 = 1.0 / 120.0
+pub const HALF: f64 = 0.86
+pub const BASE: f64 = 0.385
+priv const GRAVITY: f64 = 18.4
+priv const MASS: f64 = 8.4
+priv const INERTIA: f64 = MASS * (HALF * HALF + BASE * BASE) / 3.0
+priv const PI: f64 = 3.141592653589793
+
+// Fixed-width C ABI. The build reads these field names to make the JS views.
+// Clock values in seconds. Positive x runs to camera right. Angles are CCW.
+@repr(C)
+pub struct State {
+    pub x: f64 = -3.6
+    pub y: f64 = BASE
+    pub vx: f64 = 0.0
+    pub vy: f64 = 0.0
+    pub angle: f64 = 0.0
+    pub omega: f64 = 0.0
+    pub deck: f64 = 0.0
+    pub grip: f64 = 0.0
+    pub charge: f64 = 0.0
+    pub hinge: f64 = 0.0
+    pub snap: f64 = 0.0
+    pub bite: f64 = 0.0
+    pub held: f64 = 0.0
+    pub t: f64 = 0.0
+    pub air: f64 = 0.0
+    pub settled: f64 = 0.0
+    pub impact: f64 = 0.0
+    pub highest: f64 = 0.0
+    pub peak: f64 = 0.0
+    pub origin: f64 = 0.0
+    pub drop: f64 = 0.0
+    pub loss: f64 = 0.0
+    pub saves: f64 = 0.0
+    pub pops: f64 = 0.0
+    pub falls: f64 = 0.0
+    pub stamps: f64 = 0.0
+    pub stage: f64 = 0.0
+    pub last: f64 = 0.0
+    pub landed: f64 = 0.0
+    pub barrel: f64 = 0.0
+    pub turns: f64 = 0.0
+    pub gust: f64 = 0.0
+    pub show: f64 = 0.0
+    pub card: f64 = 0.0
+    pub finale: f64 = 0.0
+    pub selected: f64 = 0.0
+    pub start: f64 = 0.0
+    pub target: f64 = 1.0
+    pub side: f64 = 1.0
+    pub launch: f64 = 0.0
+    pub speed: f64 = 0.0
+    pub brake: f64 = 0.0
+    pub lean: f64 = 0.0
+    pub express: f64 = 0.0
+}
+
+@export("packed_reset")
+pub fn reset(mut s: State) { s = State {} }
+
+// Losing focus is a cancellation, never a spring release. The hook remains
+// attached with ample time to regain control, even on a moving carousel.
+@export("packed_disarm")
+pub fn disarm(mut s: State) {
+    s.charge = 0.0
+    s.held = 0.0
+    s.snap = 0.0
+    s.bite = 0.0
+    s.lean = 0.0
+    if s.grip != 0.0 { s.settled = -2.0 }
+}
+
+priv fn shortest(x: f64) -> f64 {
+    x - PI * (x / PI).round()
+}
+
+priv fn approach(x: f64, goal: f64, step: f64) -> f64 {
+    x + (goal - x).clamp(-step, step)
+}
+
+priv fn wrap(mut s: State) {
+    if s.angle > PI { s.angle -= 2.0 * PI }
+    if s.angle < -PI { s.angle += 2.0 * PI }
+}
+
+priv fn surface(p: Deck, x: f64) -> f64 {
+    p.y + p.grade * (x - p.x)
+}
+
+// Project the oriented case onto the (unnormalized) contact normal (-grade,1).
+// The hinge unloads the soft feet slightly as the spring is wound.
+priv fn depth(theta: f64, grade: f64, charge: f64) -> f64 {
+    let sn = theta.sin()
+    let cs = theta.cos()
+    HALF * (sn - grade * cs).abs() + (BASE - 0.045 * charge) * (cs + grade * sn).abs()
+}
+
+priv fn radius(theta: f64) -> f64 {
+    HALF * theta.cos().abs() + BASE * theta.sin().abs()
+}
+
+priv fn wind(x: f64, y: f64, t: f64) -> f64 {
+    let force = 0.0
+    for i in 0..5 {
+        let id: i32 = match i { 0 => 20, 1 => 22, 2 => 24, 3 => 34, _ => 44 }
+        let p = platform(id, t)
+        let height = y - p.y
+        if height > 0.0 && height < 5.4 {
+            let plume = (p.width * 0.5 + 0.4 - (x - p.x).abs()).clamp(0.0, 1.0)
+            force += 11.5 * p.draft * plume * (1.0 - height * 0.095)
+        }
+    }
+    force
+}
+
+priv fn serve(mut s: State, p: Deck) {
+    // k*x²/2 -> mv²/2. The take-off plate swivels with the low corner.
+    // Its off-centre normal impulse applies a small moment about the axle.
+    let compression = 0.285 + 0.715 * s.charge
+    let v = (1660.0 / MASS).sqrt() * compression
+    let tilt = shortest(s.angle).clamp(-0.68, 0.68)
+    let axis = -tilt.sin()
+    let impulse = v * MASS
+    let lever = axis * -0.051 + s.omega * 0.0015
+    s.vx = axis * v + (s.vx - p.vx) * 0.5 + p.vx * 0.61
+    s.vy = v * tilt.cos() + p.vy * 0.56
+    s.omega = s.omega * 0.18 + lever * impulse / INERTIA
+    s.origin = surface(p, s.x)
+    s.launch = s.t
+    s.speed = v
+    s.hinge = 0.44 + s.charge * 0.56
+    s.side = if axis.abs() > 0.03 { axis.signum() } else { s.side }
+    s.charge = 0.0
+    s.deck = -1.0
+    s.grip = 0.0
+    s.bite = 0.0
+    s.barrel = 0.0
+    s.settled = 0.0
+    s.pops += 1.0
+}
+
+priv fn touch(mut s: State, p: Deck, id: i32, hook: f64) {
+    let hit = (p.vy - s.vy + (s.vx - p.vx) * p.grade).clamp(0.0, 40.0)
+    // The little service vent can carry a free piece of luggage all the
+    // way from Security to the brass lip of 21. Keep its priority sticker.
+    if s.last == 44.0 && id == 21 { s.express = 1.0 }
+    s.last = id.to_f64()
+    s.landed += 1.0
+    s.deck = s.last
+    s.grip = hook
+    s.bite = 0.0
+    s.air = 0.0
+    s.impact = hit
+    s.settled = 0.0
+    s.hinge = 0.0
+    s.drop = (s.origin - surface(p, s.x)).clamp(0.0, 150.0)
+    if s.drop > 2.0 { s.falls += 1.0 }
+    if s.drop > s.loss { s.loss = s.drop }
+    if s.barrel.abs() > 5.8 { s.turns += 1.0 }
+    s.barrel = 0.0
+    if id <= TOP && s.last > s.stage { s.stage = s.last }
+    if id <= TOP { s.target = (s.last + 1.0).clamp(1.0, TOP.to_f64()) }
+    if id == 44 { s.target = 20.0 }
+    if p.gem > 0.0 {
+        s.target = match id { 40 => 5.0, 41 => 10.0, 42 => 15.0, _ => 30.0 }
+        s.stamps = (s.stamps.to_i32() | p.gem.to_i32()).to_f64()
+    }
+    if hook != 0.0 {
+        s.saves += 1.0
+        s.vx = p.vx
+        s.x = p.x + hook * (p.width * 0.5 + 0.52)
+        s.omega = hook * -3.7
+        s.angle = -hook * 0.86
+        s.y = surface(p, s.x) - 0.18
+    } else {
+        // Normal impulse with rotational effective mass at the lowest corner.
+        // An edge-on hit spins the shell. Two flat contacts share the load.
+        let a = shortest(s.angle - p.grade.atan2(1.0))
+        let arm = (BASE * a.sin() - HALF * a.cos() * (a * 10.0).clamp(-1.0, 1.0))
+        let j = (hit - arm * s.omega).clamp(0.0, 35.0) / (1.0 / MASS + arm * arm / INERTIA)
+        let traction = 0.4 + 0.34 * s.brake
+        let speed = s.vx - p.vx - p.belt + s.omega * BASE
+        let friction = (-speed * MASS).clamp(-traction * j, traction * j)
+        s.vx += (friction - p.grade * j) / MASS
+        s.omega = ((s.omega + (arm * j + BASE * friction) / INERTIA) * 0.36).clamp(-6.5, 6.5)
+        s.y = surface(p, s.x) + depth(s.angle, p.grade, s.charge)
+    }
+    s.vy = p.vy
+    let h = surface(p, s.x)
+    if h > s.highest { s.highest = h }
+    if id == TOP {
+        s.show = 1.0
+        s.finale = 0.0
+        s.vx = 0.0
+        s.omega = 0.0
+    }
+}
+
+priv fn flight(mut s: State, axis: f64, snap: bool) {
+    let x0 = s.x
+    let y0 = s.y
+    let a0 = s.angle
+    s.air += DT
+    s.gust = if s.y > 54.0 { wind(s.x, s.y, s.t) } else { 0.0 }
+    // Moving the glove gives a little trim. Most of its effect is torque.
+    s.omega += (-axis * 25.0 - s.omega * 2.65) * DT
+    s.vx += (axis * 3.0 - s.vx * 0.045) * DT
+    if snap {
+        s.vx *= 0.976
+        s.omega *= 0.865
+        s.hinge = 0.0
+    }
+    s.vy = (s.vy + DT * (s.gust - GRAVITY)).clamp(-30.0, 24.0)
+    s.x += s.vx * DT
+    s.y += s.vy * DT
+    s.angle += s.omega * DT
+    s.barrel += s.omega * DT
+    wrap(mut s)
+    if s.x.abs() > 17.8 {
+        s.x = s.x.signum() * 17.8
+        s.vx *= -0.32
+        s.omega *= -0.6
+    }
+    if s.vy > 2.0 { return }
+    let reach = radius(s.angle)
+    for id in 0..DECKS {
+        let p = platform(id, s.t)
+        if (s.y - p.y).abs() > 2.3 && id != 0 { continue }
+        let dx = s.x - p.x
+        let over = dx.abs() - p.width * 0.5
+        if over > reach + 0.68 { continue }
+        let z = s.y - surface(p, s.x)
+        let z0 = y0 - surface(p, x0 + p.vx * DT) + p.vy * DT
+        if z > z0 + 0.00001 && id != 0 { continue }
+        let edge = reach * 0.70 + 0.035
+        if s.bite > 0.0 && id != 0 && over > edge - 0.15 && z < 0.96 && z > -0.75 && s.vy < 0.0 {
+            touch(mut s, p, id, dx.signum())
+            return
+        }
+        if over > edge { continue }
+        let floor = depth(s.angle, p.grade, 0.0)
+        let was_above = z0 >= depth(a0, p.grade, 0.0) - 0.065
+        if z <= floor && (id == 0 || was_above) {
+            touch(mut s, p, id, 0.0)
+            return
+        }
+    }
+}
+
+priv fn ground(mut s: State, axis: f64, load: bool, snap: bool) {
+    let p = platform(s.deck.to_i32(), s.t)
+    s.settled += DT
+    s.gust = 0.0
+    let slope = p.grade.atan2(1.0)
+    let rel = shortest(s.angle - slope)
+    let windup = load || s.charge > 0.0
+    if load {
+        s.charge = (s.charge + DT / 0.69).clamp(0.0, 1.0)
+    }
+    if s.grip != 0.0 {
+        // A clamped lip is a hinge, not a teleport onto the belt.
+        s.x = p.x + s.grip * (p.width * 0.5 + 0.52)
+        s.vx = p.vx
+        let goal = if windup { -axis * 0.376 } else { -s.grip * 0.86 }
+        s.omega += ((goal - s.angle) * 206.0 - 23.0 * s.omega) * DT
+        s.angle += s.omega * DT
+        let tuck = (s.charge * 2.0).clamp(0.0, 1.0)
+        s.y = surface(p, s.x) - 0.18 + tuck * 0.68
+        if !load && s.charge == 0.0 && !snap && s.settled > 1.3 {
+            s.deck = -1.0
+            s.grip = 0.0
+            s.origin = p.y
+            s.vy = -1.0
+        }
+    } else {
+        let slip = s.vx - p.vx
+        let belt = if snap { 0.0 } else { p.belt }
+        if windup {
+            // The lid braces on a corner. A critically damped torsion spring
+            // lets the player aim without creeping forward on a flat surface.
+            let goal = -axis * 0.376 - slope * 0.68
+            s.omega += ((goal - rel) * 264.0 - 29.0 * s.omega) * DT
+            slip = approach(slip, belt * 0.34, 34.0 * DT)
+        } else if axis.abs() > 0.08 && !snap {
+            // Rock around the grounded corner. Friction converts angular
+            // velocity into rolling motion, with a changing contact radius.
+            let torque = -axis * 41.0 - s.omega * 6.5
+            s.omega += torque * DT
+            let r = depth(s.angle, p.grade, 0.0)
+            slip = approach(slip, belt - s.omega * r, 15.0 * DT)
+        } else {
+            s.omega += (-rel * 109.0 - s.omega * 16.5) * DT
+            slip = approach(slip, belt, (if snap { 44.0 } else { 15.0 }) * DT)
+        }
+        s.omega = s.omega.clamp(-8.0, 8.0)
+        s.angle += s.omega * DT
+        wrap(mut s)
+        s.vx = p.vx + slip
+        s.x += s.vx * DT
+        s.x = s.x.clamp(-17.8, 17.8)
+        s.y = surface(p, s.x) + depth(s.angle, p.grade, s.charge)
+        s.vy = p.vy + p.grade * slip
+        if (s.x - p.x).abs() > p.width * 0.5 + radius(s.angle) * 0.62 {
+            s.origin = surface(p, s.x)
+            s.deck = -1.0
+            s.charge = 0.0
+            s.vy -= 0.6
+            s.omega -= slip * 1.25
+            return
+        }
+    }
+    if !load && s.held > 0.0 && s.charge > 0.0 && s.deck >= 0.0 {
+        serve(mut s, p)
+    }
+}
+
+// At the barrier the same controls turn the last launch into a card trick.
+// A fresh press is required after arrival. Pip can always ask for an encore.
+priv fn matinee(mut s: State, axis: f64, load: bool) {
+    s.finale += DT
+    s.impact = approach(s.impact, 0.0, DT * 49.0)
+    s.lean = approach(s.lean, 0.0, DT * 3.0)
+    if s.show < 3.0 {
+        s.x = approach(s.x, -0.2, DT * 2.9)
+        s.angle = approach(s.angle, 0.0, DT * 4.0)
+        s.y = 130.4 + depth(s.angle, 0.0, s.charge)
+        s.grip = 0.0
+    }
+    if s.show == 1.0 {
+        if !load && s.finale >= 2.25 {
+            s.show = 2.0
+            s.finale = 0.0
+        }
+    } else if s.show == 2.0 {
+        if axis.abs() > 0.45 && s.selected == 0.0 {
+            s.card = (s.card + axis.signum()).clamp(-1.0, 1.0)
+            s.selected = 1.0
+        }
+        if axis.abs() < 0.15 { s.selected = 0.0 }
+        if load {
+            s.charge = (s.charge + DT / 0.85).clamp(0.0, 1.0)
+        } else {
+            if s.charge >= 0.72 {
+                s.show = 3.0
+                s.y = 130.4 + BASE
+                s.finale = 0.0
+                s.hinge = 1.0
+            }
+            s.charge = 0.0
+        }
+    } else if s.show == 3.0 && s.finale > 15.2 {
+        s.show = 4.0
+    }
+}
+
+// Pip can ask for another performance after the entire routine finishes.
+@export("packed_encore")
+pub fn encore(mut s: State) -> i32 {
+    if s.show != 4.0 { return 0 }
+    disarm(mut s)
+    s.card = 0.0
+    s.selected = 0.0
+    s.hinge = 0.0
+    s.show = 1.0
+    s.finale = 0.0
+    1
+}
+
+@export("packed_step")
+pub fn step(mut s: State, steer: f64, windup: i32, close: i32) {
+    let axis = steer.clamp(-1.0, 1.0)
+    let load = windup != 0
+    let snap = close != 0
+    if s.show > 0.0 {
+        matinee(mut s, axis, load)
+        return
+    }
+    if axis.abs() > 0.05 || load || snap { s.start = 1.0 }
+    s.t += DT
+    s.bite = approach(s.bite, 0.0, DT)
+    if snap && s.snap == 0.0 { s.bite = 0.52 }
+    s.brake = approach(s.brake, if snap { 1.0 } else { 0.0 }, DT * 13.0)
+    s.impact = approach(s.impact, 0.0, DT * 49.0)
+    s.hinge = approach(s.hinge, 0.0, DT * 2.9)
+    s.lean = axis
+    if s.deck >= 0.0 {
+        ground(mut s, axis, load, snap)
+    } else {
+        flight(mut s, axis, snap)
+    }
+    s.held = if load { 1.0 } else { 0.0 }
+    s.snap = if snap { 1.0 } else { 0.0 }
+    if s.y - BASE > s.peak { s.peak = s.y - BASE }
+}
+
+// A tactile sight: sample a free flight at 15 Hz, including deck velocity,
+// draft and actual collision response. Steering and braking can still change it.
+@export("packed_trace")
+pub fn trace(s: State, mut points: [f64]) -> i32 {
+    if s.deck < 0.0 || s.charge <= 0.0 || s.show > 0.0 { return 0 }
+    // Releasing both controls includes one last ground/contact step.
+    let sim = s.clone()
+    step(mut sim, 0.0, 0, 0)
+    for k in 0..points.len() / 3 {
+        for _i in 0..8 {
+            step(mut sim, 0.0, 0, 0)
+            if sim.deck >= 0.0 { break }
+        }
+        points[3 * k] = sim.x
+        points[3 * k + 1] = sim.y
+        points[3 * k + 2] = sim.deck
+        if sim.deck >= 0.0 { return (k + 1).to_i32() }
+    }
+    (points.len() / 3).to_i32()
+}

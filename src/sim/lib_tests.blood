@@ -1,0 +1,121 @@
+namespace packed
+
+test "wind leans on a corner, release uncoils, no extra pop in the air" {
+    let s = State {}
+    for _i in 0..77 { step(mut s, 1.0, 1, 0) }
+    assert s.deck == 0.0
+    assert s.angle < -0.3
+    assert s.y > BASE
+    assert s.charge > 0.9
+    step(mut s, 0.0, 0, 0)
+    assert s.deck == -1.0
+    assert s.vy > 10.0
+    assert s.vx > 3.0
+    assert s.charge == 0.0
+    for _i in 0..38 { step(mut s, 0.0, 1, 0) }
+    assert s.charge == 0.0
+    for _i in 0..115 { step(mut s, 0.0, 0, 0) }
+    assert s.pops == 1.0
+    assert s.landed == 1.0
+    assert s.deck == 1.0
+    assert s.highest == 2.35
+}
+
+test "cancel a wound spring without triggering it" {
+    let s = State {}
+    for _i in 0..83 { step(mut s, -1.0, 1, 0) }
+    assert s.charge == 1.0
+    disarm(mut s)
+    step(mut s, 0.0, 0, 0)
+    assert s.deck == 0.0
+    assert s.pops == 0.0
+    assert s.held == 0.0
+}
+
+test "biting a departing lip gives a swinging hinge and a second chance" {
+    let s = State { x: 5.66, y: 2.72, vy: -9.0, deck: -1.0 }
+    let miss = s.clone()
+    step(mut miss, 0.0, 0, 0)
+    step(mut s, 0.0, 0, 1)
+    assert miss.deck == -1.0
+    assert s.deck == 1.0
+    assert s.grip == 1.0
+    assert s.y < 2.35
+    assert s.saves == 1.0
+    disarm(mut s)
+    for _i in 0..185 { step(mut s, 0.0, 0, 0) }
+    assert s.grip == 1.0
+    for _i in 0..88 { step(mut s, 1.0, 1, 0) }
+    step(mut s, 0.0, 0, 0)
+    assert s.grip == 0.0
+    assert s.vy > 10.0
+}
+
+test "a return to the lobby preserves the previous best" {
+    let s = State { stage: 37.0, highest: 124.0, origin: 124.0, deck: -1.0, x: 16.8, y: 0.51, vy: -30.0 }
+    step(mut s, 0.0, 0, 0)
+    assert s.stage == 37.0
+    assert s.target == 1.0
+    assert s.loss == 124.0
+    assert s.falls == 1.0
+    assert s.deck == 0.0
+    assert s.y == BASE
+}
+
+test "trays and fans have reliable phases" {
+    let a = platform(37, 6.75)
+    let b = platform(37, 6.75 + DT)
+    assert (b.x - a.x - a.vx * DT).abs() < 0.001
+    assert (b.y - a.y - a.vy * DT).abs() < 0.001
+    assert b.home_x == a.home_x
+    assert b.home_y == a.home_y
+    let p = platform(20, 1.0)
+    assert p.draft > 0.0
+    assert p.draft <= 1.0
+}
+
+test "a flying carrot bounces without nudging the case" {
+    let s = State { pops: 2.0 }
+    let p = Prop {}
+    assert spill(s, mut p, 0, 0) == 1
+    assert p.kind == 3.0
+    p.z = 0.0
+    p.vz = 0.0
+    p.y = 0.11
+    p.vy = -5.0
+    tumble(mut p, 0.02, 2)
+    assert p.hits == 1.0
+    assert p.vy > 0.0
+    assert s.pops == 2.0
+    assert s.y == BASE
+}
+
+test "a weak wind cannot complete the last trick, an encore requires a bow" {
+    let s = State { show: 2.0, deck: 39.0, stage: 39.0 }
+    assert encore(mut s) == 0
+    for _i in 0..32 { step(mut s, -1.0, 1, 0) }
+    step(mut s, 0.0, 0, 0)
+    assert s.show == 2.0
+    assert s.card == -1.0
+    for _i in 0..86 { step(mut s, 0.0, 1, 0) }
+    step(mut s, 0.0, 0, 0)
+    assert s.show == 3.0
+    assert s.y == 130.4 + BASE
+    s.finale = 15.21
+    step(mut s, 0.0, 0, 0)
+    assert s.show == 4.0
+    assert encore(mut s) == 1
+    assert s.show == 1.0
+    assert s.card == 0.0
+}
+test "a priority sticker needs a direct connection out of the service vent" {
+    let direct = State { last: 44.0 }
+    touch(mut direct, platform(21, 0.0), 21, -1.0)
+    assert direct.express == 1.0
+    touch(mut direct, platform(0, 0.0), 0, 0.0)
+    assert direct.express == 1.0
+    let normal = State { last: 44.0 }
+    touch(mut normal, platform(20, 0.0), 20, 0.0)
+    touch(mut normal, platform(21, 0.0), 21, 0.0)
+    assert normal.express == 0.0
+}
