@@ -35,12 +35,12 @@ Open the [flight recorder](https://nearbycoder.github.io/i-packed-myself/stream/
 
 ## Saves, access and privacy
 
-The player needs WebGL 2, WebAssembly and a recent browser. The signed-in passenger count is always zero. No accounts, analytics, microphone, camera or game server.
+The player needs WebGL 2, WebAssembly and a recent browser. The signed-in passenger count is always zero. No microphone, camera or game server. No accounts, cookies or player tracking. This website counts visitors, page views and play clicks anonymously.
 
 - A single local run saves during play and when you pause or leave. The save contains the actual motion, location, catches, declarations and ending state. Held controls disarm on pause. You can resume in free fall. There are no checkpoint teleports.
 - The player reports when it can't write to browser storage. In that case keep the tab open. Clearing site data removes the save. Replays stay in memory for the current flight.
 - English captions and handling tips start on. Settings offer larger captions, reduced motion, a switch for the flight guide, three graphics choices and independent music, voice and effects levels. The default motion setting follows your device on first use.
-- The recorder gets read-only flight data from its own embedded player. All fonts, models, scripts, audio and images are local to the site. The optional source and coffee links open external sites.
+- The recorder gets read-only flight data from its own embedded player. All fonts, models, scripts, audio and images are local to the site, except the counter on its front page. The optional source and coffee links open external sites.
 
 ## Run or build locally
 

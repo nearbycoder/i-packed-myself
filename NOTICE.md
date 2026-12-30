@@ -31,4 +31,4 @@ The [launch film](docs/media/trailer.mp4) was assembled from recordings of norma
 
 [Fontsource](https://fontsource.org/) distributes the local WOFF2 files. Each font ships with its full copyright and SIL Open Font License 1.1 text. All fonts and game media are served from the same static site.
 
-Build and verification tools are separate installations. The lockfile pins esbuild, Playwright, axe-core, Prettier and Fontsource. FFmpeg and FFprobe are used for audio mastering, the trailer and media checks. The site does not load these tools, third-party embeds, trackers or external fonts at runtime.
+Build and verification tools are separate installations. The lockfile pins esbuild, Playwright, axe-core, Prettier and Fontsource. FFmpeg and FFprobe are used for audio mastering, the trailer and media checks. The site does not load these tools, third-party embeds or external fonts at runtime. No accounts, cookies or player tracking. This website counts visitors, page views and play clicks anonymously.
