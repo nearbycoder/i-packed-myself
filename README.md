@@ -46,7 +46,7 @@ The player needs WebGL 2, WebAssembly and a recent browser. The signed-in passen
 
 The checked-in [docs](docs/) directory is the complete static site, including the compiled [WebAssembly module](docs/play/packed.wasm). From the root of a checkout, run `npm run serve` and open [the local terminal](http://127.0.0.1:4776/) or [the player](http://127.0.0.1:4776/play/). This uses only Node's built-in HTTP server. A `file://` URL won't load the modules. Override the port with `PORT`.
 
-For a source build use a Bash shell, Node.js with npm and [Blood 0.0.24](https://blood-lang.org/). The release was built on Linux with Node 26.11.1. [The compiler wrapper](tools/blood.sh) looks in `~/.blood/toolchains/v0.0.24`, then `~/.blood/bin` and your PATH.
+For a source build use a Bash shell, Node.js with npm and [Blood 0.0.28](https://blood-lang.org/). The original release was built on Linux with Node 26.11.1. [The compiler wrapper](tools/blood.sh) looks in `~/.blood/toolchains/v0.0.28`, then `~/.blood/bin` and your PATH.
 
 ```sh
 npm ci
